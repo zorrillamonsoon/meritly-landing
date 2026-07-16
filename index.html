@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meritly — The Credit Business, In A Box</title>
+<meta name="description" content="The all-in-one platform to run a compliant, automated credit-restoration business under your own brand. Founding-partner access — join the waitlist.">
+<!--
+  ============================================================
+  MERITLY — teaser waitlist landing page
+  Emails capture into a GOOGLE SHEET via Google Apps Script.
+
+  TO WIRE THE SHEET (5 min, one time):
+   1. Create a Google Sheet. Header row A1: Email  B1: Timestamp  C1: Source
+   2. Extensions > Apps Script. Paste:
+        function doPost(e){
+          var s = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+          s.appendRow([e.parameter.email, new Date(), e.parameter.source || 'meritly-landing']);
+          return ContentService.createTextOutput(JSON.stringify({ok:true}))
+                 .setMimeType(ContentService.MimeType.JSON);
+        }
+   3. Deploy > New deployment > type "Web app" > Execute as: Me >
+      Who has access: Anyone > Deploy. Copy the /exec URL.
+   4. Paste that URL into SCRIPT_URL below.
+  Until then the form shows the success state so you can preview.
+  ============================================================
+-->
+<style>
+  :root{
+    --ink:#0d1117; --panel:#141b2e; --teal:#2fb4a8; --teal-2:#319795;
+    --lime:#9ae64b; --paper:#f4f6f8; --muted:#9aa7bd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 50% -10%, #1b2540 0%, var(--ink) 55%) fixed;
+    color:var(--paper); min-height:100vh; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:32px 24px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 48px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+  .logo b{color:var(--teal)}
+  .badge{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);background:var(--lime);padding:6px 12px;border-radius:999px}
+  .hero{text-align:center;padding:24px 0 8px}
+  .eyebrow{color:var(--teal);font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    font-size:.78rem;margin-bottom:22px}
+  h1{font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+  h1 .hl{color:var(--teal)}
+  .sub{max-width:640px;margin:26px auto 0;color:#c7d2e5;font-size:clamp(1.05rem,2.4vw,1.28rem)}
+  .promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;
+    margin:52px 0 8px;text-align:left}
+  .card{background:linear-gradient(180deg,rgba(47,180,168,.08),rgba(255,255,255,.02));
+    border:1px solid rgba(47,180,168,.22);border-radius:16px;padding:22px}
+  .card .k{font-size:1.5rem;margin-bottom:8px}
+  .card h3{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.92rem}
+  .formwrap{margin:48px auto 0;max-width:560px;background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px;text-align:center}
+  .formwrap h2{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px}
+  .formwrap .fine{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=email]{flex:1;min-width:220px;padding:15px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.15);
+    background:#0c1424;color:#fff;font-size:1rem;outline:none}
+  input[type=email]:focus{border-color:var(--teal)}
+  button{background:var(--teal);color:#04211e;font-weight:800;font-size:1rem;border:none;
+    padding:15px 26px;border-radius:12px;cursor:pointer;transition:transform .08s ease,background .2s}
+  button:hover{background:var(--lime);transform:translateY(-1px)}
+  .success{display:none;color:var(--lime);font-weight:700;font-size:1.05rem;padding:8px 0}
+  .disc{color:#61708c;font-size:.72rem;margin-top:12px;line-height:1.5}
+  footer{margin-top:56px;text-align:center;color:#4a5872;font-size:.78rem}
+  @media(max-width:560px){ button{width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Merit<b>ly</b></div>
+    <span class="badge">Founding Access</span>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">The credit business — in a box</div>
+    <h1>Run your own credit empire.<br><span class="hl">We built the engine.</span></h1>
+    <p class="sub">The all-in-one platform that runs a fully compliant credit-restoration business under <em>your</em> brand — the software the gurus charge $2,500 a month for, without the generic letters or the legal risk.</p>
+  </section>
+
+  <section class="promises">
+    <div class="card"><div class="k">⚙️</div><h3>One VA. 200 clients.</h3><p>Automation runs the disputes, the timeline, the follow-ups. You get your time back to sell.</p></div>
+    <div class="card"><div class="k">⚖️</div><h3>Actually legal.</h3><p>A real FCRA process — not the generic, get-you-sued letters everyone else recycles.</p></div>
+    <div class="card"><div class="k">📦</div><h3>Everything, in one.</h3><p>Intake, disputes, tracking, and a built-in litigation pipeline. Every tool to run it — combined, done right.</p></div>
+    <div class="card"><div class="k">🏷️</div><h3>Your brand on it.</h3><p>Your logo. Your domain. Your clients. We stay invisible. You keep the profit.</p></div>
+  </section>
+
+  <section class="formwrap">
+    <h2>Get founding-partner access.</h2>
+    <p class="fine">We're opening a handful of seats at founding pricing before public launch. Drop your email — we'll reach out first.</p>
+    <form id="waitform">
+      <input id="email" type="email" placeholder="you@yourbusiness.com" required autocomplete="email">
+      <button type="submit" id="btn">Request Access</button>
+    </form>
+    <div class="success" id="ok">✅ You're on the list. Watch your inbox — founding seats go first.</div>
+    <p class="disc">Meritly provides business software and services to credit-industry professionals. It is not a credit repair organization and makes no promise regarding any consumer's credit outcome.</p>
+  </section>
+
+  <footer>© 2026 Meritly · Built for operators, coaches &amp; consultants who are done leaving money on the table.</footer>
+</div>
+
+<script>
+  // Paste your Google Apps Script /exec URL between the quotes to send emails to your Sheet.
+  const SCRIPT_URL = "";
+
+  const form = document.getElementById('waitform');
+  const ok = document.getElementById('ok');
+  const btn = document.getElementById('btn');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    if(!email) return;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      if (SCRIPT_URL) {
+        const body = new URLSearchParams({ email, source: 'meritly-landing' });
+        await fetch(SCRIPT_URL, { method:'POST', body });
+      }
+    } catch (err) { /* still show success; capture is best-effort */ }
+    form.style.display = 'none';
+    ok.style.display = 'block';
+  });
+</script>
+</body>
+</html>
